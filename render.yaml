@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: global-lightning-live
+    runtime: node
+    plan: free
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: XWEATHER_CLIENT_ID
+        sync: false
+      - key: XWEATHER_CLIENT_SECRET
+        sync: false
+      - key: ALLOW_UI_TEST_DEMO
+        value: "true"
+      - key: AUTO_ENABLE_UI_TEST_DEMO
+        value: "true"
